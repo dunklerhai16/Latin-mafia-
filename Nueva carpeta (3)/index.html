@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Ti</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #1e1e1e;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      user-select: none;
+    }
+
+    /* Pantalla inicial para habilitar audio en móviles */
+    #start-screen {
+      position: fixed;
+      inset: 0;
+      background: #121212;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .start-btn {
+      padding: 14px 28px;
+      font-size: 16px;
+      border: none;
+      border-radius: 25px;
+      background: #ffffff;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Ventana estilo diálogo */
+    .dialog-box {
+      width: 85%;
+      max-width: 320px;
+      background: #ffffff;
+      border: 1px solid #7f7f7f;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      display: none;
+      flex-direction: column;
+    }
+
+    .dialog-header {
+      background: #f0f0f0;
+      padding: 6px 10px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #e0e0e0;
+      color: #333;
+    }
+
+    .dialog-body {
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .info-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #0078d7;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .dialog-text {
+      font-size: 14px;
+      color: #222;
+      margin: 0;
+      word-break: break-word;
+    }
+
+    .dialog-footer {
+      padding: 10px 15px;
+      display: flex;
+      justify-content: center;
+      background: #f7f7f7;
+      border-top: 1px solid #eee;
+    }
+
+    .dialog-footer button {
+      min-width: 75px;
+      padding: 5px 12px;
+      font-size: 13px;
+      border: 1px solid #0078d7;
+      background: #e1e1e1;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pantalla de bienvenida -->
+  <div id="start-screen">
+    <button class="start-btn" onclick="iniciar()">Presiona para abrir</button>
+  </div>
+
+  <!-- Audio de fondo -->
+  <audio id="musica" src="cancion.mp3" preload="auto"></audio>
+
+  <!-- Ventana emergente -->
+  <div class="dialog-box" id="dialog">
+    <div class="dialog-header">
+      <span>Hecho Para Ti</span>
+      <span>✕</span>
+    </div>
+    <div class="dialog-body">
+      <div class="info-icon">i</div>
+      <p class="dialog-text" id="mensaje"></p>
+    </div>
+    <div class="dialog-footer">
+      <button onclick="siguienteMensaje()">OK</button>
+    </div>
+  </div>
+
+  <script>
+    // Frases del video
+    const frases = [
+      "¿QUÉ ESTOY BUSCANDO?",
+      "NO PUEDO ENCONTRARLO",
+      "ODIO INTENTARLO",
+      "Y AUNQUE NO PUEDO VER",
+      "CREO QUE ES MEJOR ASÍ",
+      "CIEGO COMO STEVIE WONDER",
+      "BABY YOU JUST MAKE ME WONDER",
+      "¿QUÉ SOY DE TI?"
+    ];
+
+    let indice = 0;
+    const audio = document.getElementById("musica");
+    const dialog = document.getElementById("dialog");
+    const startScreen = document.getElementById("start-screen");
+    const texto = document.getElementById("mensaje");
+
+    function iniciar() {
+      startScreen.style.display = "none";
+      dialog.style.display = "flex";
+      audio.play();
+      mostrarMensaje();
+    }
+
+    function mostrarMensaje() {
+      if (indice < frases.length) {
+        texto.innerText = frases[indice];
+      } else {
+        texto.innerText = "❤️";
+      }
+    }
+
+    function siguienteMensaje() {
+      indice++;
+      mostrarMensaje();
+    }
+  </script>
+</body>
+</html>
